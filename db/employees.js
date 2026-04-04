@@ -11,5 +11,20 @@ const employees = [
   { id: 10, name: "Gwen Grollmann" },
 ];
 
-/* WARNING: this must remain the default export in order for the tests to work! */
+export function getEmployeeById(id) {
+  return employees.find((e) => e.id === id);
+}
+
+export function getRandomEmployee() {
+  const randomEmployee =
+    employees[Math.floor(Math.random() * employees.length)];
+  return randomEmployee;
+}
+
+export function addEmployee(name) {
+  const newEmployee = { id: employees.length + 1, name };
+  employees.push(employee);
+  return newEmployee;
+}
+
 export default employees;
